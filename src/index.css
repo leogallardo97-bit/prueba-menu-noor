@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --noor-bg: #ffffff;
+  --noor-surface: #faf8f5;
+  --noor-surface-alt: #f3eee7;
+  --noor-primary: #916952;
+  --noor-primary-deep: #72503c;
+  --noor-secondary: #313b48;
+  --noor-text: #212121;
+  --noor-muted: #5f5b55;
+  --noor-border: #e4ddd3;
+  --noor-lattice: rgba(145, 105, 82, 0.065);
+}
+
+[data-theme="sala"] {
+  --noor-bg: #11100f;
+  --noor-surface: #181614;
+  --noor-surface-alt: #211e1b;
+  --noor-primary: #c19578;
+  --noor-primary-deep: #d8b298;
+  --noor-secondary: #a8b3c2;
+  --noor-text: #efeae2;
+  --noor-muted: #a69f96;
+  --noor-border: #2c2824;
+  --noor-lattice: rgba(193, 149, 120, 0.06);
+}
+
+html {
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--noor-bg);
+  color: var(--noor-text);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--noor-bg);
+  color: var(--noor-text);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Sutil celosía arquitectónica andalusí inspirada en el interior de Noor (GGLab) */
+.noor-lattice-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--noor-lattice) 1px, transparent 0),
+    linear-gradient(45deg, transparent 48.5%, var(--noor-lattice) 49.5%, var(--noor-lattice) 50.5%, transparent 51.5%),
+    linear-gradient(-45deg, transparent 48.5%, var(--noor-lattice) 49.5%, var(--noor-lattice) 50.5%, transparent 51.5%);
+  background-size: 48px 48px, 64px 64px, 64px 64px;
+}
+
+/* Botón arquitectónico Noor: recto, contorno fino, sin sombras */
+.noor-btn {
+  border: 1px solid var(--noor-primary);
+  border-radius: 1px;
+  background: transparent;
+  color: var(--noor-primary);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 400;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.noor-btn:hover {
+  background-color: var(--noor-primary);
+  color: #ffffff;
+}
+
+[data-theme="sala"] .noor-btn:hover {
+  color: #11100f;
+}
+
+.noor-btn-solid {
+  border: 1px solid var(--noor-primary);
+  border-radius: 1px;
+  background-color: var(--noor-primary);
+  color: #ffffff;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 400;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+[data-theme="sala"] .noor-btn-solid {
+  color: #11100f;
+}
+
+.noor-btn-solid:hover {
+  opacity: 0.9;
+}
+
+/* Scrollbar minimalista para la barra cronológica */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
